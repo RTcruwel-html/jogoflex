@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hub Central de Flexbox: Garden, Adventure & Quiz</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ======================================= */
+        /* ESTILOS GLOBAIS E DO HUB MELHORADO      */
+        /* ======================================= */
+        :root {
+            --color-primary-hub: #007bff;
+            --color-background-hub: #f0f2f5; /* Fundo mais suave */
+            --color-card-hub: #ffffff;
+            --color-text-hub: #333;
+            --color-nav-button: #e9ecef;
+            --color-nav-button-hover: #dee2e6;
+            --color-nav-button-active: #007bff;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif; /* Fonte padrão mais moderna */
+            background-color: var(--color-background-hub);
+            color: var(--color-text-hub);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        #central-hub {
+            width: 100%;
+            max-width: 1200px;
+            background: var(--color-card-hub);
+            border-radius: 16px; /* Bordas mais arredondadas */
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            overflow: hidden; /* Garante que o conteúdo respeite as bordas */
+            display: flex;
+            flex-direction: column;
+        }
+        
+        #hub-header {
+            padding: 25px 30px;
+            text-align: center;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        #hub-header h1 {
+            font-size: 2em;
+            color: var(--color-text-hub);
+            margin: 0;
+        }
+
+        /* Botões de Navegação Originais (Agora Ocultos) */
+        #tab-buttons {
+            display: none; 
+        }
+
+        /* Conteúdo principal */
+        #hub-main-content {
+            padding: 20px;
+        }
+
+        /* Conteúdo das Abas */
+        .tab-content {
+            display: none; 
+        }
+
+        .tab-content.active {
+            display: block; 
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* NOVO RODAPÉ DE NAVEGAÇÃO */
+        #hub-footer-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            border-top: 1px solid #dee2e6;
+            background-color: #f8f9fa;
+        }
+
+        .nav-button {
+            background-color: var(--color-nav-button);
+            border: none;
+            border-radius: 8px;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            color: #495057;
+            transition: all 0.2s ease;
+        }
+
+        .nav-button:hover:not(:disabled) {
+            background-color: var(--color-nav-button-hover);
+            transform: translateY(-2px);
+        }
+        
+        .nav-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        #page-indicators {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .page-indicator-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--color-nav-button);
+            color: #495057;
+            font-weight: 600;
+            border: 2px solid transparent;
+        }
+        
+        .page-indicator-btn.active {
+            background-color: var(--color-nav-button-active);
+            color: white;
+            border-color: var(--color-nav-button-active);
+        }
+
+        /* ======================================= */
+        /* ESTILOS DA PÁGINA 1 (FLEXBOX GARDEN) */
+        /* ======================================= */
+        #page-1-content {
+            --color-primary: #4CAF50;
+            --color-secondary: #8BC34A;
+            --color-background: #F1F8E9;
+            --color-text: #2E7D32;
+            --color-input-bg: #E8F5E9;
+            --color-flower: #FF5722;
+            --color-border: #A5D6A7;
+            background-color: var(--color-background);
+            color: var(--color-text);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        #page-1-content #game-container {
+            width: 100%; background-color: #fff; border-radius: 15px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); display: flex; flex-direction: column; overflow: hidden; max-width: none;
+        }
+        #page-1-content #screen { background-color: var(--color-background); padding: 20px; border-bottom: 2px solid var(--color-border); }
+        #page-1-content #pai { width: 100%; height: 250px; background-color: #C8E6C9; border: 3px dashed var(--color-primary); border-radius: 10px; padding: 10px; display: flex; transition: all 0.5s ease; }
+        #page-1-content .filho { width: 70px; height: 70px; background-color: var(--color-flower); color: #fff; font-weight: bold; font-size: 1.2em; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 5px; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); transition: all 0.5s ease; }
+        #page-1-content #console { padding: 20px; }
+        #page-1-content #challenge-title { color: var(--color-primary); margin-top: 0; margin-bottom: 5px; }
+        #page-1-content #instructions p { margin: 0 0 15px 0; line-height: 1.6; }
+        #page-1-content #concept-explanation { display: block; background-color: var(--color-input-bg); padding: 10px; border-left: 5px solid var(--color-secondary); font-style: italic; margin-bottom: 15px; }
+        #page-1-content #input-area { display: flex; margin-bottom: 15px; gap: 10px; }
+        #page-1-content #css-input { flex-grow: 1; background-color: var(--color-input-bg); border: 1px solid var(--color-border); border-radius: 5px; color: var(--color-text); padding: 12px; font-family: monospace; font-size: 1em; outline: none; }
+        #page-1-content #css-input:focus { border-color: var(--color-primary); }
+        #page-1-content #submit-btn, #page-1-content #next-btn { background-color: var(--color-primary); border: none; border-radius: 5px; color: #fff; padding: 10px 15px; cursor: pointer; font-weight: bold; text-transform: uppercase; transition: background-color 0.3s ease; }
+        #page-1-content #submit-btn:hover, #page-1-content #next-btn:hover { background-color: var(--color-secondary); }
+        #page-1-content #next-btn { background-color: #3F51B5; }
+        #page-1-content #next-btn:hover { background-color: #5C6BC0; }
+        #page-1-content #feedback { padding: 10px; border-radius: 5px; min-height: 40px; border: 1px solid #ccc; color: var(--color-text); }
+        #page-1-content #feedback.success { background-color: #DCEDC8; border-color: var(--color-primary); color: #388E3C; }
+        #page-1-content #feedback.error { background-color: #FFCDD2; border-color: #F44336; color: #D32F2F; }
+        #page-1-content #feedback p { margin: 0; }
+
+        /* ======================================= */
+        /* ESTILOS DA PÁGINA 2 (FLEXBOX ADVENTURE) */
+        /* ======================================= */
+        #page-2-content {
+            --background-color: #1a1a2e; --primary-color: #16213e; --secondary-color: #0f3460; --accent-color: #e94560; --text-color: #ffffff; --success-color: #50fa7b;
+            font-family: 'Roboto Mono', monospace; background-color: var(--background-color); color: var(--text-color); text-align: center; padding: 2rem; border-radius: 8px;
+        }
+        #page-2-content header h1 { font-family: 'Press Start 2P', cursive; color: var(--accent-color); font-size: 2.5rem; text-shadow: 3px 3px var(--secondary-color); margin-bottom: 0.5rem; }
+        #page-2-content header p { font-size: 1.1rem; max-width: 600px; margin: 0 auto 2rem auto; }
+        #page-2-content .adventure-container { width: 100%; max-width: 900px; margin: 0 auto; }
+        #page-2-content .challenge { background-color: var(--primary-color); border: 2px solid var(--secondary-color); border-radius: 15px; padding: 2rem; margin-bottom: 2rem; opacity: 0.5; transition: all 0.5s ease; transform: scale(0.98); }
+        #page-2-content .challenge.active { opacity: 1; transform: scale(1); border-color: var(--accent-color); box-shadow: 0 0 20px rgba(233, 69, 96, 0.4); }
+        #page-2-content .challenge h2 { font-family: 'Press Start 2P', cursive; font-size: 1.5rem; color: var(--accent-color); }
+        #page-2-content .property-name { background-color: var(--accent-color); padding: 2px 8px; border-radius: 5px; font-weight: bold; }
+        #page-2-content .game-area { background-color: rgba(0,0,0,0.2); border-radius: 10px; padding: 20px; margin: 2rem 0; min-height: 200px; border: 2px dashed var(--secondary-color); display: flex; align-items: center; justify-content: center; }
+        #page-2-content .game-container { width: 100%; height: 100%; display: flex; transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55); }
+        #page-2-content .controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 1rem; }
+        #page-2-content .controls button { font-family: 'Roboto Mono', monospace; background-color: var(--secondary-color); color: var(--text-color); border: 2px solid var(--primary-color); padding: 12px 20px; border-radius: 8px; font-size: 1rem; cursor: pointer; transition: all 0.2s ease; }
+        #page-2-content .controls button:hover { background-color: var(--accent-color); border-color: var(--accent-color); transform: translateY(-3px); }
+        #page-2-content #lagoa { background-color: #3d8bff; border-radius: 10px; padding: 10px; height: 120px; }
+        #page-2-content .sapo { font-size: 4em; }
+        #page-2-content .vitoria-regia { width: 60px; height: 60px; background-color: #22a022; border-radius: 50%; align-self: center;}
+        #page-2-content #plataforma-lancamento { background: linear-gradient(to top, #434343, #000000); border-radius: 10px; padding: 10px; height: 180px; justify-content: space-around; }
+        #page-2-content .foguete-pequeno { font-size: 3em; }
+        #page-2-content .foguete-grande { font-size: 5em; }
+        #page-2-content .foguete-medio { font-size: 4em; }
+        #page-2-content #jardim { background-color: #654321; padding: 20px; border-radius: 10px; height: 250px; width: auto; justify-content: center; align-items: center; }
+        #page-2-content .planta { font-size: 3em; }
+
+        /* ======================================= */
+        /* ESTILOS DA PÁGINA 3 (FLEXBOX QUIZ)      */
+        /* ======================================= */
+        #page-3-content {
+            --primary-color: #6a0dad; --secondary-color: #ffcc00; --background-light: #f4f7f6; --card-background: #ffffff; --text-dark: #333333; --success-color: #28a745; --error-color: #dc3545;
+            font-family: 'Poppins', sans-serif; background-color: var(--background-light); color: var(--text-dark); line-height: 1.6; display: flex; justify-content: center; align-items: center; padding: 20px; border-radius: 8px;
+        }
+        #page-3-content .container { width: 100%; max-width: 600px; background-color: var(--card-background); border-radius: 15px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); padding: 30px; }
+        #page-3-content .header { text-align: center; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 2px solid var(--primary-color); }
+        #page-3-content .header h1 { color: var(--primary-color); font-size: 2.5em; margin-bottom: 5px; }
+        #page-3-content .header p { color: #6c757d; }
+        #page-3-content .quiz-area, #page-3-content .results-area { padding: 20px 0; }
+        #page-3-content .question-text { font-size: 1.2em; font-weight: 600; margin-bottom: 20px; color: var(--text-dark); }
+        #page-3-content .options-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 15px; }
+        #page-3-content .option { background-color: var(--background-light); border: 2px solid #e0e0e0; border-radius: 10px; padding: 15px; cursor: pointer; transition: all 0.3s; font-weight: 500; }
+        #page-3-content .option:hover { background-color: #e9ecef; border-color: var(--primary-color); transform: translateY(-2px); }
+        #page-3-content .next-button, #page-3-content .restart-button { width: 100%; padding: 15px; margin-top: 25px; font-size: 1.1em; font-weight: 600; color: white; background-color: var(--primary-color); border: none; border-radius: 10px; cursor: pointer; transition: background-color 0.3s, opacity 0.3s; }
+        #page-3-content .next-button:hover, #page-3-content .restart-button:hover { background-color: #550a82; }
+        #page-3-content .option.selected { border-color: var(--secondary-color); box-shadow: 0 0 5px var(--secondary-color); }
+        #page-3-content .option.correct { background-color: var(--success-color); color: white; border-color: var(--success-color); pointer-events: none; }
+        #page-3-content .option.incorrect { background-color: var(--error-color); color: white; border-color: var(--error-color); pointer-events: none; }
+        #page-3-content .option.show-correct { background-color: rgba(40, 167, 69, 0.7); color: white; border-color: var(--success-color); pointer-events: none; }
+        #page-3-content .results-area h2 { color: var(--primary-color); text-align: center; margin-bottom: 20px; }
+        #page-3-content #score-text { font-size: 1.5em; font-weight: 700; text-align: center; margin-bottom: 30px; }
+        #page-3-content .footer { text-align: center; margin-top: 30px; padding-top: 15px; border-top: 1px solid #e0e0e0; }
+        #page-3-content .footer p { font-size: 0.8em; color: #999; }
+
+    </style>
+</head>
+<body>
+
+    <div id="central-hub">
+        <header id="hub-header">
+            <h1>Central Unificada de Treinamento Flexbox</h1>
+        </header>
+
+        <div id="tab-buttons">
+            <button class="tab-btn active" data-tab="1">1. Flexbox Garden (Manual)</button>
+            <button class="tab-btn" data-tab="2">2. Flexbox Adventure (Botões)</button>
+            <button class="tab-btn" data-tab="3">3. Flexbox Quiz (Conhecimento)</button>
+        </div>
+
+        <main id="hub-main-content">
+            <div id="page-1-content" class="tab-content active">
+                <div id="game-container">
+                    <div id="screen">
+                        <div id="pai">
+                            <div class="filho" data-id="1">🌸</div>
+                            <div class="filho" data-id="2">🌼</div>
+                            <div class="filho" data-id="3">🌻</div>
+                        </div>
+                    </div>
+                    <div id="console">
+                        <div id="instructions">
+                            <h2 id="challenge-title"></h2>
+                            <p id="challenge-text"></p>
+                            <p><strong>Conceito:</strong> <span id="concept-explanation"></span></p>
+                        </div>
+                        <div id="input-area">
+                            <input type="text" id="css-input" placeholder="propriedade: valor;">
+                            <button id="submit-btn">PLANTAR!</button>
+                        </div>
+                        <div id="feedback">
+                            <p>Pronto para começar. Use o CSS para criar o jardim perfeito...</p>
+                        </div>
+                        <button id="next-btn" style="display:none;">Próxima Plantação >></button>
+                    </div>
+                </div>
+            </div> 
+            
+            <div id="page-2-content" class="tab-content">
+                <header>
+                    <h1>Flexbox Adventure</h1>
+                    <p>Use os botões para aplicar estilos e resolver os desafios. Aprenda Flexbox de forma interativa!</p>
+                </header>
+                <main class="adventure-container">
+                    <section id="challenge-1" class="challenge active">
+                        <h2>Nível 1: O Salto do Sapo 🐸</h2>
+                        <p><strong>Objetivo:</strong> Ajude o sapo a alcançar a vitória-regia. Use a propriedade <span class="property-name">justify-content</span> para alinhar o sapo horizontalmente.</p>
+                        <div class="game-area">
+                            <div id="lagoa" class="game-container">
+                                <div class="sapo">🐸</div>
+                                <div class="vitoria-regia"></div>
+                            </div>
+                        </div>
+                        <div class="controls">
+                            <button onclick="window.game2.applyStyle(1, 'justifyContent', 'flex-start')">flex-start</button>
+                            <button onclick="window.game2.applyStyle(1, 'justifyContent', 'center')">center</button>
+                            <button onclick="window.game2.applyStyle(1, 'justifyContent', 'flex-end')">flex-end</button>
+                            <button onclick="window.game2.applyStyle(1, 'justifyContent', 'space-between')">space-between</button>
+                        </div>
+                        <div id="feedback-1" class="feedback"></div>
+                        <button id="next-btn-1" class="next-level-btn" onclick="window.game2.nextLevel(2)" style="display: none;">Próximo Nível</button>
+                    </section>
+                    <section id="challenge-2" class="challenge">
+                        <h2>Nível 2: Alinhamento Espacial 🚀</h2>
+                        <p><strong>Objetivo:</strong> Os foguetes estão com alturas diferentes. Use <span class="property-name">align-items</span> para alinhá-los verticalmente ao centro da plataforma.</p>
+                        <div class="game-area">
+                            <div id="plataforma-lancamento" class="game-container">
+                                <div class="foguete-pequeno">🚀</div>
+                                <div class="foguete-grande">🚀</div>
+                                <div class="foguete-medio">🚀</div>
+                            </div>
+                        </div>
+                        <div class="controls">
+                            <button onclick="window.game2.applyStyle(2, 'alignItems', 'flex-start')">flex-start</button>
+                            <button onclick="window.game2.applyStyle(2, 'alignItems', 'center')">center</button>
+                            <button onclick="window.game2.applyStyle(2, 'alignItems', 'flex-end')">flex-end</button>
+                        </div>
+                        <div id="feedback-2" class="feedback"></div>
+                        <button id="next-btn-2" class="next-level-btn" onclick="window.game2.nextLevel(3)" style="display: none;">Próximo Nível</button>
+                    </section>
+                    <section id="challenge-3" class="challenge">
+                        <h2>Nível 3: Jardim Vertical 🌿</h2>
+                        <p><strong>Objetivo:</strong> Organize as plantas em uma coluna vertical para criar um jardim vertical. Use a propriedade <span class="property-name">flex-direction</span>.</p>
+                        <div class="game-area">
+                            <div id="jardim" class="game-container">
+                                <div class="planta">🌿</div>
+                                <div class="planta">🌷</div>
+                                <div class="planta">🌻</div>
+                            </div>
+                        </div>
+                        <div class="controls">
+                            <button onclick="window.game2.applyStyle(3, 'flexDirection', 'row')">row</button>
+                            <button onclick="window.game2.applyStyle(3, 'flexDirection', 'column')">column</button>
+                            <button onclick="window.game2.applyStyle(3, 'flexDirection', 'row-reverse')">row-reverse</button>
+                        </div>
+                        <div id="feedback-3" class="feedback"></div>
+                        <button id="next-btn-3" class="next-level-btn" onclick="window.game2.finishGame()" style="display: none;">Finalizar</button>
+                    </section>
+                </main>
+            </div> 
+            
+            <div id="page-3-content" class="tab-content">
+                <div class="container">
+                    <header class="header">
+                        <h1>Flexbox Quiz</h1>
+                        <p>Teste seus conhecimentos de Flexbox!</p>
+                    </header>
+                    <div id="quiz-area">
+                        <div id="quiz-box">
+                            <p class="question-text">Carregando pergunta...</p>
+                        </div>
+                        <button id="next-button" class="next-button" style="display: none;">Próxima Pergunta</button>
+                    </div>
+                    <div id="results-area" style="display: none;">
+                        <h2>Resultado Final</h2>
+                        <p id="score-text">Você acertou 0 de 0 perguntas!</p>
+                        <button id="restart-button" class="restart-button">Reiniciar Quiz</button>
+                    </div>
+                    <footer class="footer">
+                        <p>Desenvolvido como ferramenta de aprendizado Flexbox.</p>
+                    </footer>
+                </div>
+            </div>
+        </main>
+
+        <footer id="hub-footer-nav">
+            <button id="prev-page-btn" class="nav-button"> &lt; Anterior</button>
+            <div id="page-indicators">
+                <button class="nav-button page-indicator-btn" data-page="1">1</button>
+                <button class="nav-button page-indicator-btn" data-page="2">2</button>
+                <button class="nav-button page-indicator-btn" data-page="3">3</button>
+            </div>
+            <button id="next-page-btn" class="nav-button">Próxima &gt; </button>
+        </footer>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // =======================================
+            // LÓGICA DO HUB CENTRAL ORIGINAL (SEM ALTERAÇÕES)
+            // =======================================
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            // Função para ativar uma aba, usada pela nova navegação
+            function activateTab(tabId) {
+                // Encontra o botão original correspondente e o simula
+                 const button = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
+                 if(button) {
+                     // 1. Desativa todos
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+
+                    // 2. Ativa o botão e conteúdo corretos
+                    button.classList.add('active');
+                    document.getElementById(`page-${tabId}-content`).classList.add('active');
+                    
+                    // 3. Opcional: Reinicia conteúdo (LÓGICA ORIGINAL)
+                    if (tabId === '1' && window.game1 && window.game1.updateMission) {
+                        window.game1.updateMission(); 
+                    }
+                    if (tabId === '3' && window.quiz && window.quiz.loadQuestion) {
+                        document.getElementById('quiz-area').style.display = 'block';
+                        document.getElementById('results-area').style.display = 'none';
+                        window.quiz.loadQuestion();
+                    }
+                 }
+                 updateNavControls(); // Atualiza o estado dos novos botões
+            }
+            
+            // Adiciona o evento de clique aos botões originais (ainda que ocultos)
+             tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const tabId = button.getAttribute('data-tab');
+                    activateTab(tabId);
+                });
+            });
+
+            // =======================================
+            // NOVA LÓGICA DE NAVEGAÇÃO (PAGINAÇÃO)
+            // =======================================
+            const prevBtn = document.getElementById('prev-page-btn');
+            const nextBtn = document.getElementById('next-page-btn');
+            const pageIndicatorBtns = document.querySelectorAll('.page-indicator-btn');
+            let currentPage = 1;
+            const totalPages = 3;
+
+            function updateNavControls() {
+                // Atualiza o estado dos botões "Anterior" e "Próxima"
+                prevBtn.disabled = currentPage === 1;
+                nextBtn.disabled = currentPage === totalPages;
+                
+                // Atualiza o indicador de página ativa
+                pageIndicatorBtns.forEach(btn => {
+                    btn.classList.toggle('active', parseInt(btn.dataset.page) === currentPage);
+                });
+            }
+
+            prevBtn.addEventListener('click', () => {
+                if (currentPage > 1) {
+                    currentPage--;
+                    activateTab(currentPage);
+                }
+            });
+
+            nextBtn.addEventListener('click', () => {
+                if (currentPage < totalPages) {
+                    currentPage++;
+                    activateTab(currentPage);
+                }
+            });
+
+            pageIndicatorBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const page = parseInt(btn.dataset.page);
+                    currentPage = page;
+                    activateTab(currentPage);
+                });
+            });
+            
+            // =======================================
+            // LÓGICA DA PÁGINA 1 (FLEXBOX GARDEN) - SEM ALTERAÇÕES
+            // =======================================
+            function initGame1() {
+                const pai = document.querySelector('#page-1-content #pai');
+                const cssInput = document.querySelector('#page-1-content #css-input');
+                const submitBtn = document.querySelector('#page-1-content #submit-btn');
+                const nextBtn = document.querySelector('#page-1-content #next-btn');
+                const feedback = document.querySelector('#page-1-content #feedback p');
+                const feedbackDiv = document.querySelector('#page-1-content #feedback');
+                const challengeTitle = document.querySelector('#page-1-content #challenge-title');
+                const challengeText = document.querySelector('#page-1-content #challenge-text');
+                const conceptExplanation = document.querySelector('#page-1-content #concept-explanation');
+                const missions = [
+                    { title: "MISSÃO 1: ATIVAR O CANTEIRO FLEX", instruction: "Para ter controle sobre as flores, você deve transformar o canteiro (`#pai`) em um **contêiner flex**. O comando é: `display: flex;`", concept: "A propriedade **`display: flex;`** é o *ponto de partida*...", property: "display", value: "flex", initialStyles: {} },
+                    { title: "MISSÃO 2: ESPAÇAR AO LONGO DA LINHA (Eixo Principal)", instruction: "O canteiro está muito apertado. Use **`justify-content`** para espaçar as flores *uniformemente, sem espaço nas bordas*.", concept: "A propriedade **`justify-content`** controla o espaçamento...", property: "justify-content", value: "space-between", initialStyles: { display: "flex" } },
+                    { title: "MISSÃO 3: CENTRALIZAR NA COLUNA (Eixo Cruzado)", instruction: "Centralize as flores no meio do canteiro *verticalmente* (ao longo da coluna), usando a propriedade **`align-items`**.", concept: "A propriedade **`align-items`** controla o alinhamento...", property: "align-items", value: "center", initialStyles: { display: "flex", justifyContent: "space-between" } },
+                    { title: "MISSÃO 4: MUDAR O SENTIDO DA PLANTAÇÃO", instruction: "Queremos uma plantação vertical! Mude o **Eixo Principal** de linha para coluna usando **`flex-direction`** e o valor **`column`**.", concept: "A propriedade **`flex-direction`** define a direção...", property: "flex-direction", value: "column", initialStyles: { display: "flex", justifyContent: "space-between", alignItems: "center" } },
+                    { title: "MISSÃO 5: ALINHAR TUDO NO CENTRO (Desafio)", instruction: "Com a direção vertical ativada, use **`justify-content`** para centralizar as flores *verticalmente* e **`align-items`** para centralizá-las *horizontalmente*.", concept: "Este é um teste! Com `flex-direction: column`, o **`justify-content`** (o 'motor' de espaçamento) agora age no eixo vertical. Use o valor **`center`** em ambas as propriedades para um alinhamento total.", property: ["justify-content", "align-items"], value: ["center", "center"], initialStyles: { display: "flex", flexDirection: "column" } },
+                    { title: "MISSÃO 6: ESPAÇAMENTO CONTROLADO", instruction: "Remova as margens antigas e use a moderna propriedade **`gap`** para criar um espaçamento de **`15px`** *somente* entre as flores.", concept: "A propriedade **`gap`** (para Flexbox e Grid) é a melhor forma de adicionar espaçamento...", property: "gap", value: "15px", initialStyles: { display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", margin: "0" } }
+                ];
+                let currentMission = 0;
+                let completedMissionStyles = {};
+                function resetStyles() { pai.style = ''; pai.innerHTML = '<div class="filho" data-id="1">🌸</div><div class="filho" data-id="2">🌼</div><div class="filho" data-id="3">🌻</div>'; }
+                function applyInitialStyles(styles) { resetStyles(); completedMissionStyles = {}; for (const [prop, value] of Object.entries(styles)) { pai.style[prop] = value; completedMissionStyles[prop] = value; } }
+                function updateMission() { const mission = missions[currentMission]; if (!mission) { challengeTitle.textContent = "PARABÉNS! JARDIM COMPLETO!"; challengeText.innerHTML = "Você dominou o Flexbox Garden. Experimente o Quiz ou o Adventure!"; conceptExplanation.innerHTML = "Obrigado por jogar!"; feedback.textContent = "Missões Finalizadas."; feedbackDiv.classList.add('success'); cssInput.style.display = 'none'; submitBtn.style.display = 'none'; nextBtn.style.display = 'none'; return; } applyInitialStyles(mission.initialStyles); challengeTitle.textContent = mission.title; challengeText.innerHTML = `**TAREFA:** ${mission.instruction}`; conceptExplanation.innerHTML = mission.concept; feedback.textContent = "Aguardando seu comando CSS para a plantação..."; feedbackDiv.classList.remove('success', 'error'); cssInput.value = ''; nextBtn.style.display = 'none'; submitBtn.style.display = 'inline-block'; cssInput.style.display = 'inline-block'; cssInput.disabled = false; cssInput.focus(); }
+                function checkInput(input) { const cleanedInput = input.trim().toLowerCase().replace(/;$/, ''); if (!cleanedInput) return false; const mission = missions[currentMission]; if (Array.isArray(mission.property)) { let allCorrect = true; for(let i = 0; i < mission.property.length; i++) { const prop = mission.property[i]; const val = mission.value[i]; const checkString = `${prop}: ${val}`; if (!cleanedInput.includes(checkString)) { allCorrect = false; break; } } return allCorrect; } else { const expected = `${mission.property}: ${mission.value}`; return cleanedInput === expected; } }
+                function applyInput(input) { const parts = input.trim().split(':'); if (parts.length < 2) return false; const property = parts[0].trim(); const value = parts.slice(1).join(':').trim().replace(/;$/, ''); const jsProperty = property.replace(/-([a-z])/g, (match, letter) => letter.toUpperCase()); pai.style[jsProperty] = value; }
+                submitBtn.addEventListener('click', () => { const inputValue = cssInput.value; try { applyInput(inputValue); if (checkInput(inputValue)) { feedback.textContent = "SUCESSO! Plantação concluída. Clique em Próxima Plantação."; feedbackDiv.classList.remove('error'); feedbackDiv.classList.add('success'); nextBtn.style.display = 'inline-block'; submitBtn.style.display = 'none'; cssInput.disabled = true; } else { feedback.textContent = "ERRO! Verifique a propriedade e o valor. Tente novamente!"; feedbackDiv.classList.remove('success'); feedbackDiv.classList.add('error'); cssInput.disabled = false; } } catch (e) { feedback.textContent = "Erro de sintaxe no CSS."; feedbackDiv.classList.remove('success'); feedbackDiv.classList.add('error'); } });
+                nextBtn.addEventListener('click', () => { currentMission++; updateMission(); });
+                updateMission();
+                window.game1 = { updateMission: updateMission };
+            }
+            
+            // =======================================
+            // LÓGICA DA PÁGINA 2 (FLEXBOX ADVENTURE) - SEM ALTERAÇÕES
+            // =======================================
+            function initGame2() {
+                const solutions = { 1: { property: 'justifyContent', value: 'flex-end' }, 2: { property: 'alignItems', value: 'center' }, 3: { property: 'flexDirection', value: 'column' } };
+                const gameContainers = { 1: document.getElementById('lagoa'), 2: document.getElementById('plataforma-lancamento'), 3: document.getElementById('jardim') };
+                let currentLevel = 1;
+                function applyStyle(level, property, value) { if (level !== currentLevel) return; const container = gameContainers[level]; container.style[property] = value; checkSolution(level, property, value); }
+                function checkSolution(level, property, value) { const feedbackEl = document.getElementById(`feedback-${level}`); const solution = solutions[level]; if (property === solution.property && value === solution.value) { feedbackEl.textContent = 'Correto! Você conseguiu!'; feedbackEl.className = 'feedback success'; document.getElementById(`next-btn-${level}`).style.display = 'block'; const controls = document.querySelector(`#challenge-${level} .controls`); controls.querySelectorAll('button').forEach(button => button.disabled = true); } else { feedbackEl.textContent = 'Hmm, tente outra propriedade.'; feedbackEl.className = 'feedback error'; } }
+                function nextLevel(levelNumber) { currentLevel = levelNumber; const previousLevel = document.getElementById(`challenge-${levelNumber - 1}`); const nextLevelEl = document.getElementById(`challenge-${levelNumber}`); if (nextLevelEl) { document.getElementById(`next-btn-${levelNumber}`).style.display = 'none'; const controls = document.querySelector(`#challenge-${levelNumber} .controls`); controls.querySelectorAll('button').forEach(button => button.disabled = false); document.getElementById(`feedback-${levelNumber}`).textContent = ''; document.getElementById(`feedback-${levelNumber}`).className = 'feedback'; const container = gameContainers[levelNumber]; container.style.justifyContent = ''; container.style.alignItems = ''; container.style.flexDirection = ''; } if (previousLevel) { previousLevel.classList.remove('active'); } if (nextLevelEl) { nextLevelEl.classList.add('active'); nextLevelEl.scrollIntoView({ behavior: 'smooth' }); } }
+                function finishGame() { alert('Parabéns! Você concluiu todos os desafios!'); nextLevel(1); document.getElementById('challenge-3').classList.remove('active'); }
+                window.game2 = { applyStyle: applyStyle, nextLevel: nextLevel, finishGame: finishGame };
+            }
+
+            // =======================================
+            // LÓGICA DA PÁGINA 3 (FLEXBOX QUIZ) - SEM ALTERAÇÕES
+            // =======================================
+            function initQuiz() {
+                const questions = [
+                    { question: "Qual propriedade transforma um elemento em um container flexível?", options: ["position: flex;", "display: flex;", "align: flex;", "flex-display: block;"], correct: "display: flex;" },
+                    { question: "A propriedade 'flex-direction' define o layout dos itens ao longo de qual eixo?", options: ["Eixo Secundário (Cross Axis)", "Eixo Principal (Main Axis)", "Eixo Z (Depth Axis)", "Eixo de Alinhamento (Alignment Axis)"], correct: "Eixo Principal (Main Axis)" },
+                    { question: "Qual valor de 'justify-content' centraliza os itens ao longo do Eixo Principal?", options: ["align-items: center;", "center;", "flex-center;", "justify: middle;"], correct: "center;" },
+                    { question: "Qual propriedade permite que os itens flexíveis quebrem para múltiplas linhas?", options: ["flex-flow;", "flex-wrap: wrap;", "flex-break;", "align-content: wrap;"], correct: "flex-wrap: wrap;" },
+                    { question: "Qual valor de 'align-items' alinha os itens no centro ao longo do Eixo Secundário?", options: ["justify-content: center;", "align-self: center;", "center;", "flex-center;"], correct: "center;" },
+                    { question: "Qual é o valor padrão da propriedade 'flex-direction'?", options: ["column;", "row-reverse;", "row;", "column-reverse;"], correct: "row;" },
+                    { question: "A propriedade 'order' é aplicada ao...", options: ["Container Flexível", "Eixo Principal", "Item Flexível", "Eixo Secundário"], correct: "Item Flexível" }
+                ];
+                let currentQuestionIndex = 0; let score = 0; let quizAnswered = false;
+                const quizBox = document.querySelector('#page-3-content #quiz-box'); const nextButton = document.querySelector('#page-3-content #next-button'); const quizArea = document.querySelector('#page-3-content #quiz-area'); const resultsArea = document.querySelector('#page-3-content #results-area'); const scoreText = document.querySelector('#page-3-content #score-text'); const restartButton = document.querySelector('#page-3-content #restart-button');
+                function loadQuestion() { quizAnswered = false; nextButton.style.display = 'none'; resultsArea.style.display = 'none'; quizArea.style.display = 'block'; if (currentQuestionIndex < questions.length) { const q = questions[currentQuestionIndex]; let html = `<p class="question-text">${currentQuestionIndex + 1}. ${q.question}</p>`; html += '<ul class="options-list">'; q.options.forEach(option => { html += `<li class="option" data-answer="${option}">${option}</li>`; }); html += '</ul>'; quizBox.innerHTML = html; document.querySelectorAll('#page-3-content .option').forEach(option => { option.addEventListener('click', handleAnswerClick); }); } else { showResults(); } }
+                function handleAnswerClick(event) { if (quizAnswered) return; quizAnswered = true; const selectedOption = event.target; const userAnswer = selectedOption.getAttribute('data-answer'); const correctAnswer = questions[currentQuestionIndex].correct; selectedOption.classList.add('selected'); if (userAnswer === correctAnswer) { score++; selectedOption.classList.remove('selected'); selectedOption.classList.add('correct'); } else { selectedOption.classList.remove('selected'); selectedOption.classList.add('incorrect'); document.querySelectorAll('#page-3-content .option').forEach(option => { if (option.getAttribute('data-answer') === correctAnswer) { option.classList.add('show-correct'); } }); } document.querySelectorAll('#page-3-content .option').forEach(option => { option.removeEventListener('click', handleAnswerClick); }); nextButton.style.display = 'block'; }
+                function nextQuestion() { currentQuestionIndex++; loadQuestion(); }
+                function showResults() { quizArea.style.display = 'none'; resultsArea.style.display = 'block'; scoreText.innerHTML = `Você acertou <strong>${score}</strong> de <strong>${questions.length}</strong> perguntas!`; }
+                function restartQuiz() { currentQuestionIndex = 0; score = 0; resultsArea.style.display = 'none'; quizArea.style.display = 'block'; loadQuestion(); }
+                nextButton.addEventListener('click', nextQuestion); restartButton.addEventListener('click', restartQuiz);
+                loadQuestion();
+                window.quiz = { loadQuestion: loadQuestion };
+            }
+
+            // Inicializa todos os módulos de jogo
+            initGame1();
+            initGame2(); 
+            initQuiz();
+            
+            // Inicializa o estado da nova navegação
+            updateNavControls();
+        });
+    </script>
+</body>
+</html>
